@@ -1,5 +1,10 @@
 # QuantumShield CLI releases
 
+## v0.2.0-alpha.2
+
+- Download one package for your platform with an installer and quick start.
+- Install through Homebrew on macOS or Linux. Raw CLI binaries remain available.
+
 ## v0.2.0-alpha.1
 
 - Opened the preview to everyone for free, without activation or expiry.

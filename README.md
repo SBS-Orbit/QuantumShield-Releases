@@ -1,113 +1,96 @@
-# QuantumShield CLI · SBS Orbit
+# QuantumShield CLI
 
-Encrypt and recover small files offline with `qtmshd`. The CLI uses ML-KEM-768
-for key establishment, HKDF-SHA256 for key derivation and AES-256-GCM for the data.
+Encrypt and recover files offline on macOS, Windows or Linux. **Free public
+preview for everyone.** No Go installation, account or activation required.
+Use synthetic data only. [Preview terms](LICENSE) · [Go licence](GO-LICENSE)
 
-**Free public preview for everyone.** Individuals, teams and businesses can
-use the CLI without an invitation, licence key, activation or expiry.
-Use synthetic data while testing. Read the [preview terms](LICENSE) and
-[Go licence](GO-LICENSE). Future stable releases may have different terms.
+## Download
 
-[Share feedback](https://github.com/SBS-Orbit/QuantumShield-Releases/issues)
-with your OS, CLI version, expected result and what happened. Use disposable
-examples. Report security issues [privately](SECURITY.md).
+**Choose one package.** Each includes the command-line app, a local installer
+and a quick start. The Go SDK is separate and private.
 
-[Downloads](https://github.com/SBS-Orbit/QuantumShield-Releases/releases) · [Release notes](CHANGELOG.md) · [Security](SECURITY.md) · [SBS Orbit](https://sbsorbit.com)
-
-## Choose a download
-
-Open the desired release, expand Assets and download **one executable and
-SHA256SUMS from that same release**. Go is not required. The automatically
-generated source archives contain the public documentation.
-
-| Platform | Executable |
+| Your computer | Download v0.2.0-alpha.2 |
 |---|---|
-| macOS Apple silicon | `qtmshd-darwin-arm64` |
-| macOS Intel | `qtmshd-darwin-amd64` |
-| Linux ARM64 | `qtmshd-linux-arm64` |
-| Linux x86-64 | `qtmshd-linux-amd64` |
-| Windows x64 | `qtmshd-windows-amd64.exe` |
+| Mac with Apple silicon (M series) | [Download for Apple silicon](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.2.0-alpha.2/QuantumShield-macOS-AppleSilicon.tar.gz) |
+| Mac with Intel processor | [Download for Intel Mac](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.2.0-alpha.2/QuantumShield-macOS-Intel.tar.gz) |
+| Windows 64-bit (Intel or AMD) | [Download for Windows](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.2.0-alpha.2/QuantumShield-Windows-x64.zip) |
+| Linux 64-bit (Intel or AMD) | [Download for Linux x64](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.2.0-alpha.2/QuantumShield-Linux-x64.tar.gz) |
+| Linux ARM64 | [Download for Linux ARM64](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.2.0-alpha.2/QuantumShield-Linux-ARM64.tar.gz) |
 
-## Verify and run
+On a Mac, open **Apple menu → About This Mac** and check Chip or Processor.
+On Linux, run `uname -m`. Choose x64 for `x86_64` and ARM64 for `aarch64`.
 
-Use a trusted copy of the checksum list. A matching hash alone does not
-authenticate the publisher. Stop if verification fails or your operating
-system blocks the executable. Starting with v0.2, download the matching .sig files and provenance.json.
-Obtain release-public.pem independently from SBS Orbit. With OpenSSL, verify
-the exact files before installing. Substitute the correct executable name.
+## Install
 
-```sh
-openssl dgst -sha256 -verify release-public.pem -signature SHA256SUMS.sig SHA256SUMS
-openssl dgst -sha256 -verify release-public.pem -signature provenance.json.sig provenance.json
-openssl dgst -sha256 -verify release-public.pem -signature qtmshd-darwin-arm64.sig qtmshd-darwin-arm64
-```
-
-Require Verified OK for each. Check the expected tag and SHA256SUMS digest in
-the signed build record. These are detached signatures. Operating system
-publisher signing is separate. The original v0.1 preview has no signatures.
+[Verify the archive](#verify-the-download) before installation. Extract the
+entire archive and open a terminal in the extracted **QuantumShield** folder.
 
 ### macOS and Linux
 
-Run from the download directory. The commands select the executable for your
-system and install it in your own home directory.
-
 ```sh
-(
-  set -eu
-  case "$(uname -s)" in Darwin) os=darwin;; Linux) os=linux;; *) exit 1;; esac
-  case "$(uname -m)" in arm64|aarch64) arch=arm64;; x86_64) arch=amd64;; *) exit 1;; esac
-  file="qtmshd-$os-$arch"
-  if [ "$os" = darwin ]; then
-    grep "  $file$" SHA256SUMS | shasum -a 256 -c -
-  else
-    grep "  $file$" SHA256SUMS | sha256sum -c -
-  fi
-  mkdir -p "$HOME/.local/bin"
-  install -m 755 "$file" "$HOME/.local/bin/qtmshd"
-)
-```
-
-After successful verification and installation, run:
-
-```sh
+sh ./install.sh
 export PATH="$HOME/.local/bin:$PATH"
 qtmshd version
-qtmshd help
 ```
 
-Add the export line to your shell profile for future sessions.
+The installer places the app in `~/.local/bin`. Add the export line to your
+shell profile if needed in new terminals.
 
-### Windows PowerShell
+### Windows
 
-Run from the download directory. The PATH update applies to this session.
+Choose **Extract All**, open the QuantumShield folder and select **Open in
+Terminal**. In PowerShell run:
 
 ```powershell
-$file = 'qtmshd-windows-amd64.exe'
-$hash = (Get-FileHash $file -Algorithm SHA256).Hash
-if ((Get-Content SHA256SUMS) -notcontains "$hash  $file") { throw 'Checksum mismatch' }
-$dir = Join-Path $env:LOCALAPPDATA 'QuantumShield'
-New-Item -ItemType Directory -Force -Path $dir | Out-Null
-Copy-Item $file (Join-Path $dir 'qtmshd.exe')
-$env:Path = "$dir;$env:Path"
+.\install.ps1
 qtmshd version
-qtmshd help
 ```
 
-## Try a round trip
+This installs to `%LOCALAPPDATA%\QuantumShield` and updates your user PATH.
+If local policy blocks scripts, use the verified portable executable with
+`.\qtmshd.exe help` or contact your administrator.
 
-Use a fresh private directory and an existing sample file called `message.txt`.
-For protected keys append `--passphrase-file PATH` to both keygen and decrypt.
-Use a separate protected file containing a strong 12–1024 byte single-line
-passphrase. Losing the passphrase prevents recovery. Without this flag the
-private key is unencrypted. Run `qtmshd license` for the free preview terms. Exchange only verified public keys.
+### Prefer Homebrew?
+
+Skip manual installation. The tap uses the same public distribution repository.
+Homebrew selects the archive and verifies its SHA-256 digest.
 
 ```sh
-qtmshd keygen --public public.key --private private.key
-qtmshd encrypt --input message.txt --output message.qenc --public-key public.key --no-overwrite
-qtmshd decrypt --input message.qenc --output recovered.txt --private-key private.key --no-overwrite
+brew tap sbs-orbit/quantumshield-releases https://github.com/SBS-Orbit/QuantumShield-Releases.git
+brew install sbs-orbit/quantumshield-releases/qtmshd
+qtmshd version
 ```
 
-Compare the recovered file with the original. Maximum plaintext size is 64 MiB.
-Encryption and decryption replace existing outputs unless you use
-`--no-overwrite`. Key generation always requires fresh paths. Key generation
-and exclusive writes require hard-link support.
+To update, run `brew update` followed by `brew upgrade qtmshd`. Manual users
+can rerun the installer from a newer package. Back up your keys separately.
+
+## Encrypt your first file
+
+[Follow the quick start](QUICK_START.md) for a complete round trip using
+disposable keys. The CLI handles files up to 64 MiB. Use `--no-overwrite`
+to keep existing outputs. Run `qtmshd help` for the command list.
+
+## Verify the download
+
+The installers check the executable against the hash bundled with the package.
+This catches corruption. To verify who signed the archive, obtain
+`release-public.pem` independently from SBS Orbit and download the matching
+`.sig` from [release assets](https://github.com/SBS-Orbit/QuantumShield-Releases/releases).
+Run OpenSSL with your archive and signature names before extracting. For example:
+
+```sh
+openssl dgst -sha256 -verify release-public.pem -signature QuantumShield-macOS-AppleSilicon.tar.gz.sig QuantumShield-macOS-AppleSilicon.tar.gz
+```
+
+Require **Verified OK**. Stop if verification fails. Operating-system publisher
+signing is separate. The release also includes raw executables, SHA256SUMS,
+provenance.json and detached signatures for advanced users. The automatically
+generated source archives contain public documentation and Homebrew metadata.
+
+## Feedback
+
+[Report an issue](https://github.com/SBS-Orbit/QuantumShield-Releases/issues)
+with your OS, version and a synthetic example. [Report security concerns
+privately](SECURITY.md). Never share your private key or passphrase.
+
+[Release history](CHANGELOG.md) · [SBS Orbit](https://sbsorbit.com)
