@@ -1,5 +1,12 @@
 # QuantumShield CLI releases
 
+## v0.2.0-alpha.1
+
+- Opened the preview to everyone for free, without activation or expiry.
+- Added optional encrypted key files.
+- Added detached release signatures and a signed build record.
+- Existing raw keys and v1 envelopes remain readable.
+
 ## v0.1.0-alpha.1
 
 First developer preview for authorized evaluation with synthetic data.

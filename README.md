@@ -3,10 +3,14 @@
 Encrypt and recover small files offline with `qtmshd`. The CLI uses ML-KEM-768
 for key establishment, HKDF-SHA256 for key derivation and AES-256-GCM for the data.
 
-**Developer preview for authorized evaluation with synthetic data only.**
-Read the [proprietary terms](LICENSE) before use. Public download availability
-does not grant production or redistribution rights. The executable includes
-Go components under the [Go licence](GO-LICENSE).
+**Free public preview for everyone.** Individuals, teams and businesses can
+use the CLI without an invitation, licence key, activation or expiry.
+Use synthetic data while testing. Read the [preview terms](LICENSE) and
+[Go licence](GO-LICENSE). Future stable releases may have different terms.
+
+[Share feedback](https://github.com/SBS-Orbit/QuantumShield-Releases/issues)
+with your OS, CLI version, expected result and what happened. Use disposable
+examples. Report security issues [privately](SECURITY.md).
 
 [Downloads](https://github.com/SBS-Orbit/QuantumShield-Releases/releases) · [Release notes](CHANGELOG.md) · [Security](SECURITY.md) · [SBS Orbit](https://sbsorbit.com)
 
@@ -28,7 +32,19 @@ generated source archives contain the public documentation.
 
 Use a trusted copy of the checksum list. A matching hash alone does not
 authenticate the publisher. Stop if verification fails or your operating
-system blocks the executable. Preview binaries are unsigned.
+system blocks the executable. Starting with v0.2, download the matching .sig files and provenance.json.
+Obtain release-public.pem independently from SBS Orbit. With OpenSSL, verify
+the exact files before installing. Substitute the correct executable name.
+
+```sh
+openssl dgst -sha256 -verify release-public.pem -signature SHA256SUMS.sig SHA256SUMS
+openssl dgst -sha256 -verify release-public.pem -signature provenance.json.sig provenance.json
+openssl dgst -sha256 -verify release-public.pem -signature qtmshd-darwin-arm64.sig qtmshd-darwin-arm64
+```
+
+Require Verified OK for each. Check the expected tag and SHA256SUMS digest in
+the signed build record. These are detached signatures. Operating system
+publisher signing is separate. The original v0.1 preview has no signatures.
 
 ### macOS and Linux
 
@@ -80,7 +96,10 @@ qtmshd help
 ## Try a round trip
 
 Use a fresh private directory and an existing sample file called `message.txt`.
-Keep the unencrypted private key secret. Exchange only verified public keys.
+For protected keys append `--passphrase-file PATH` to both keygen and decrypt.
+Use a separate protected file containing a strong 12–1024 byte single-line
+passphrase. Losing the passphrase prevents recovery. Without this flag the
+private key is unencrypted. Run `qtmshd license` for the free preview terms. Exchange only verified public keys.
 
 ```sh
 qtmshd keygen --public public.key --private private.key
