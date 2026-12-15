@@ -1,6 +1,13 @@
 # Your first encrypted file
 
-Extract the entire archive. Open a terminal in the extracted QuantumShield
+If you downloaded the universal Mac .pkg, open it directly and follow the
+wizard. Open Finder → Go → Home → Applications → QuantumShield.command,
+then skip to the test below.
+
+If you downloaded the Windows MSI, double-click it and select Install. Open a
+new PowerShell window when it finishes. Run `qtmshd version` and skip to the test.
+
+For ZIP or tar.gz downloads, extract the entire archive. Open a terminal in the extracted QuantumShield
 folder. Go and administrator access are unnecessary. Reinstalling replaces
 the previous CLI in the same user directory without changing your keys.
 

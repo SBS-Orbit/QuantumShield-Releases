@@ -1,5 +1,11 @@
 # QuantumShield CLI releases
 
+## v0.2.0-alpha.3
+
+- Windows x64 users can choose a per-user MSI wizard or ZIP with PowerShell installer.
+- Install the CLI for your Mac account with one universal Installer package.
+- Open QuantumShield.command in your personal Applications folder to start a Terminal session.
+
 ## v0.2.0-alpha.2
 
 - Download one package for your platform with an installer and quick start.

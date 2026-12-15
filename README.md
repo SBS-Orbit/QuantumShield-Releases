@@ -6,23 +6,58 @@ Use synthetic data only. [Preview terms](LICENSE) · [Go licence](GO-LICENSE)
 
 ## Download
 
-**Choose one package.** Each includes the command-line app, a local installer
-and a quick start. The Go SDK is separate and private.
+**Mac users:** [Download the universal Mac installer (.pkg)](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.2.0-alpha.3/QuantumShield-macOS.pkg).
+It works on Apple silicon and Intel. Open the file directly without unpacking it.
 
-| Your computer | Download v0.2.0-alpha.2 |
+**Windows users:** [Download the x64 Windows installer (.msi)](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.2.0-alpha.3/QuantumShield-Windows-x64.msi).
+Double-click it to install for your account. Both setup wizards have detached signatures.
+They lack Apple notarization and Microsoft Authenticode signatures. Your OS may block them.
+
+**Prefer the archive installer?** Choose one of these packages instead.
+
+| Your computer | Download v0.2.0-alpha.3 |
 |---|---|
-| Mac with Apple silicon (M series) | [Download for Apple silicon](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.2.0-alpha.2/QuantumShield-macOS-AppleSilicon.tar.gz) |
-| Mac with Intel processor | [Download for Intel Mac](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.2.0-alpha.2/QuantumShield-macOS-Intel.tar.gz) |
-| Windows 64-bit (Intel or AMD) | [Download for Windows](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.2.0-alpha.2/QuantumShield-Windows-x64.zip) |
-| Linux 64-bit (Intel or AMD) | [Download for Linux x64](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.2.0-alpha.2/QuantumShield-Linux-x64.tar.gz) |
-| Linux ARM64 | [Download for Linux ARM64](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.2.0-alpha.2/QuantumShield-Linux-ARM64.tar.gz) |
+| Windows 64-bit (Intel or AMD) | [Windows ZIP with install.ps1](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.2.0-alpha.3/QuantumShield-Windows-x64.zip) |
+| Linux 64-bit (Intel or AMD) | [Download for Linux x64](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.2.0-alpha.3/QuantumShield-Linux-x64.tar.gz) |
+| Linux ARM64 | [Download for Linux ARM64](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.2.0-alpha.3/QuantumShield-Linux-ARM64.tar.gz) |
 
-On a Mac, open **Apple menu → About This Mac** and check Chip or Processor.
+[Apple silicon archive](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.2.0-alpha.3/QuantumShield-macOS-AppleSilicon.tar.gz)
+and [Intel archive](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.2.0-alpha.3/QuantumShield-macOS-Intel.tar.gz)
+are also available for manual installation. Downloads contain the CLI. The Go SDK is private.
+
 On Linux, run `uname -m`. Choose x64 for `x86_64` and ARM64 for `aarch64`.
 
 ## Install
 
-[Verify the archive](#verify-the-download) before installation. Extract the
+[Verify the download](#verify-the-download) before installation.
+
+### macOS setup wizard
+
+1. Double-click **QuantumShield-macOS.pkg**. Click **Continue**, review the
+   terms and choose **Install**. Click **Close** when complete.
+2. In Finder press **Shift–Command–H** to open your home folder. Open
+   **Applications** and double-click **QuantumShield.command**.
+3. Terminal opens with the command list. Try `qtmshd version`.
+
+This installs only for your account. In any other Terminal window you can
+run `~/.local/bin/qtmshd version`. The installer leaves shell profiles alone.
+If macOS blocks this preview, use the Homebrew option below or contact your
+administrator. The detached signature is separate from Apple notarization.
+
+### Windows setup wizard
+
+1. Double-click **QuantumShield-Windows-x64.msi**, review the terms, select
+   **Install** and then **Finish**.
+2. Open a new PowerShell window and run `qtmshd version`. The wizard adds
+   `%LOCALAPPDATA%\Programs\QuantumShield` to your user PATH.
+3. To uninstall, open **Settings → Apps → Installed apps → QuantumShield CLI**.
+
+Choose one installation method. The MSI and ZIP install into different user
+folders. If you have an older copy, use `Get-Command qtmshd -All` to check paths.
+
+### Archive users only
+
+Extract the
 entire archive and open a terminal in the extracted **QuantumShield** folder.
 
 ### macOS and Linux
