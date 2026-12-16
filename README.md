@@ -1,15 +1,104 @@
 # QuantumShield CLI
 
-Encrypt a file with the recipient’s public key. Recover it with the matching
-private key. QuantumShield runs offline on macOS, Windows and Linux.
-You can use this free preview without an account, activation or Go installation.
+**Send an encrypted file without sharing a password.** QuantumShield is a free
+command-line tool from [SBS Orbit](https://sbsorbit.com). It lets you encrypt a
+file on your own computer using the recipient’s public key. The recipient uses
+their private key to recover the file. Neither person needs an account, a cloud
+service or a quantum computer.
 
-[Download](#download) · [Install](#install) · [Try it](#encrypt-your-first-file) · [Verify a download](#verify-the-download) · [Contact SBS Orbit](#contact-sbs-orbit)
+[Download](#download) · [Install](#install) · [Try it](#encrypt-your-first-file) · [How it works](#how-it-works) · [Security limits](#what-you-still-need-to-protect) · [Contact SBS Orbit](#contact-sbs-orbit)
 
 > **Public preview · [v0.3.0-alpha.1](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/tag/v0.3.0-alpha.1)**
 >
-> Use synthetic test data only. Encrypt and recover files up to **1 TiB**.
-> For files over 64 MiB, both parties need v0.3.0-alpha.1 or a compatible streaming build. The Go SDK is private.
+> Use synthetic test data only. The encryption format is experimental and has
+> not been independently audited. The public download includes the CLI for
+> macOS, Windows and Linux. The Go SDK is private.
+
+## What problem does QuantumShield solve?
+
+Imagine you need to send a sample report to a teammate through a shared folder.
+Anyone with access to that folder might copy the report. A password-protected
+archive gives you another problem to solve. How do you get the password to your
+teammate securely?
+
+With QuantumShield, your teammate shares a **public key** once and keeps the
+**private key** on their computer. After you verify the public key, you can
+encrypt as many reports as you need, even while your teammate is offline.
+Each file gets fresh encryption keys. You put only the encrypted `.qenc` file
+in the shared folder. Someone who copies it and the public key still lacks
+the private key needed to read it.
+
+## Why post-quantum encryption?
+
+A file can stay sensitive for years. An attacker could copy encrypted files
+today and keep them until a future quantum computer can break the public-key
+methods used to protect them. This risk is called **harvest now, decrypt later**.
+It matters even before such a computer exists.
+
+Some widely used public-key methods, including RSA and elliptic-curve key
+exchange, are vulnerable in principle to a sufficiently powerful quantum
+computer. QuantumShield uses **ML-KEM-768** for the part of the process that
+establishes a secret between sender and recipient. It runs on ordinary
+computers and is designed to resist attacks from both conventional and
+quantum computers. AES-256-GCM then encrypts the file contents.
+
+[NIST’s introduction to post-quantum cryptography](https://www.nist.gov/cybersecurity/what-post-quantum-cryptography)
+explains the threat. [NIST FIPS 203](https://csrc.nist.gov/pubs/fips/203/final)
+defines ML-KEM. That standard covers one component of QuantumShield. The
+product itself has no FIPS certification.
+
+## How it works
+
+Suppose **Maya** wants to send **Sam** a test report.
+
+1. **Sam creates a key pair** with `qtmshd keygen`. Sam sends Maya `public.key`
+   and keeps `private.key` secret. Maya confirms the public key with Sam
+   through a trusted channel before using it.
+2. **Maya encrypts the report** with `qtmshd encrypt`. ML-KEM-768 generates a
+   fresh secret and a small block of data that Sam can use to recover it.
+   QuantumShield stores that block in `report.qenc` alongside the encrypted
+   contents. The secret and the private key stay out of the file.
+3. **Maya sends only `report.qenc`** using her usual file-sharing tool.
+   QuantumShield works offline and leaves the original report on her computer.
+4. **Sam decrypts the file** with `qtmshd decrypt`. Sam’s private key recovers
+   the same secret. QuantumShield checks the encrypted contents for changes
+   before making the recovered report available at the requested destination.
+
+### What each algorithm does
+
+| Component | Its job |
+|---|---|
+| ML-KEM-768 | Lets the sender and recipient establish the same secret without sending it directly. |
+| HKDF-SHA256 | Derives key material from that secret and the file header, binding it to this file and format. |
+| AES-256-GCM | Encrypts the contents and checks for changes using authentication tags. |
+
+### How large a file can I encrypt?
+
+| Original file size | What happens |
+|---|---|
+| Up to 64 MiB | QuantumShield uses the original v1 format so older clients can read the file. |
+| Over 64 MiB through 1 TiB | The same commands automatically use v2 streaming. Both parties need v0.3.0-alpha.1 or a compatible build. |
+
+Streaming processes a large file in **1 MiB segments** so it can handle a
+backup larger than the computer’s available memory. It checks the segments
+in order and detects missing or altered data. Leave enough disk space for
+the complete output alongside the original.
+
+## What you still need to protect
+
+- **The recipient’s public key.** If someone substitutes their own public
+  key, you could encrypt the file for the wrong person.
+- **Your private key and backup.** Losing every copy means losing access.
+  Someone who steals the key may be able to decrypt earlier files too.
+- **The sender’s identity.** Anyone with the public key can create an
+  encrypted file. Confirm who sent it separately. A valid file can also
+  be sent again without detection.
+- **The original and recovered files.** Both remain readable on disk.
+  Use a private folder. Others can still see the encrypted file’s name
+  and approximate size.
+
+Read the [security notes](SECURITY.md) before testing. Avoid real payments,
+customer records and other confidential data during this preview.
 
 ## Download
 
@@ -104,7 +193,7 @@ can rerun the installer from a newer package. Back up your keys separately.
 
 ## Encrypt your first file
 
-Open a new, empty folder in Terminal or PowerShell. Create a disposable key
+For this test, you play both Maya and Sam. Open a new, empty folder in Terminal or PowerShell. Create a disposable key
 pair, encrypt a sample message and recover it with the private key.
 
 ```sh
@@ -121,14 +210,6 @@ commands are silent. Keep `--no-overwrite` to protect existing outputs.
 See the [quick start](QUICK_START.md) for passphrase protection. When sending
 a file to someone else, verify their public key through a trusted channel
 before encrypting. Send them the encrypted file and keep your own keys private.
-
-## How it works
-
-ML-KEM-768 establishes a fresh shared secret for each file. HKDF-SHA256
-derives key material, and AES-256-GCM encrypts the contents and detects
-tampering. Anyone with the public key can encrypt a file. Successful decryption
-does not establish who sent it. Read the [security notes](SECURITY.md)
-before testing.
 
 ## Verify the download
 
