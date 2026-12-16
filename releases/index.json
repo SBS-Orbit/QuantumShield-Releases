@@ -1,8 +1,24 @@
 {
   "schema_version": 1,
   "product": "QuantumShield CLI",
-  "total": 5,
+  "total": 6,
   "releases": [
+    {
+      "tag": "v0.3.0-beta.1",
+      "version": "0.3.0-beta.1",
+      "title": "QuantumShield v0.3.0-beta.1",
+      "channel": "beta",
+      "github_prerelease": true,
+      "published_at": "2026-12-16T20:03:37Z",
+      "updated_at": "2026-12-16T20:03:37Z",
+      "release_url": "https://github.com/SBS-Orbit/QuantumShield-Releases/releases/tag/v0.3.0-beta.1",
+      "detail_url": "https://raw.githubusercontent.com/SBS-Orbit/QuantumShield-Releases/main/releases/v0.3.0-beta.1.json",
+      "asset_count": 28,
+      "max_file_bytes": 1099511627776,
+      "summary": "First public beta with a versioned learning guide in every ZIP and TAR.GZ package.",
+      "learning_url": "https://github.com/SBS-Orbit/QuantumShield-Releases/blob/v0.3.0-beta.1/learning/v0.3.0-beta.1.md",
+      "learning_markdown_url": "https://raw.githubusercontent.com/SBS-Orbit/QuantumShield-Releases/v0.3.0-beta.1/learning/v0.3.0-beta.1.md"
+    },
     {
       "tag": "v0.3.0-alpha.1",
       "version": "0.3.0-alpha.1",
