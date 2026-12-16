@@ -49,8 +49,17 @@ outputs by default. Keep `--no-overwrite` to prevent replacement.
 The sample private key is unencrypted. Never share it. To protect a new key,
 append `--passphrase-file PATH` to keygen and decrypt, pointing to a separate
 protected, single-line file containing a strong 12–1024 byte passphrase.
-Keep it separate from the key and its backups. Maximum file size is 64 MiB.
+Keep it separate from the key and its backups.
+
+## File size limits
+
+Run `qtmshd help` on both computers. Version v0.3.0-alpha.1 supports 1 TiB. Earlier versions support 64 MiB.
+If both builds show 1 TiB, use the same commands for larger files.
+Leave space for the full output file, including encryption overhead.
 
 This experimental preview is for synthetic data. See SECURITY.md for reporting
 instructions. The installer checks for damaged executable files. Verify the
 archive signature independently before trusting its contents.
+
+For help, feedback or private security reports, email [admin@sbsorbit.com](mailto:admin@sbsorbit.com).
+Never send private keys, passphrases or personal data.

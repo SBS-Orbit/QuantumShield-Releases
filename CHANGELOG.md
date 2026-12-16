@@ -1,5 +1,11 @@
 # QuantumShield CLI releases
 
+## v0.3.0-alpha.1
+
+- Encrypt and decrypt files up to 1 TiB. Files above 64 MiB automatically
+  use streaming v2 and require an updated reader. Existing v1 files and keys
+  remain compatible.
+
 ## v0.2.0-alpha.3
 
 - Windows x64 users can choose a per-user MSI wizard or ZIP with PowerShell installer.
