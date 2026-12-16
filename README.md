@@ -6,7 +6,7 @@ file on your own computer using the recipient’s public key. The recipient uses
 their private key to recover the file. Neither person needs an account, a cloud
 service or a quantum computer.
 
-[Beta learning guide](learning/v0.3.0-beta.1.md) · [Download](#download) · [Install](#install) · [Try it](#encrypt-your-first-file) · [How it works](#how-it-works) · [Security limits](#what-you-still-need-to-protect) · [Contact SBS Orbit](#contact-sbs-orbit)
+[All version guides](https://github.com/SBS-Orbit/QuantumShield-Releases/tree/main/learning) · [Beta learning guide](learning/v0.3.0-beta.1.md) · [Download](#download) · [Install](#install) · [Try it](#encrypt-your-first-file) · [How it works](#how-it-works) · [Security limits](#what-you-still-need-to-protect) · [Contact SBS Orbit](#contact-sbs-orbit)
 
 > **Public beta · [v0.3.0-beta.1](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/tag/v0.3.0-beta.1)**
 >
@@ -102,7 +102,7 @@ customer records and other confidential data during this preview.
 
 ## Download
 
-[Read the v0.3.0-beta.1 learning guide](https://github.com/SBS-Orbit/QuantumShield-Releases/blob/v0.3.0-beta.1/learning/v0.3.0-beta.1.md) for setup, a two-person exercise, recovery and troubleshooting.
+[Read the v0.3.0-beta.1 learning guide](https://github.com/SBS-Orbit/QuantumShield-Releases/blob/main/learning/v0.3.0-beta.1.md) for setup, a two-person exercise, recovery and troubleshooting.
 
 Choose **one** package for your computer. For a guided installation on Mac
 or Windows, double-click the installer without extracting it. For a script
