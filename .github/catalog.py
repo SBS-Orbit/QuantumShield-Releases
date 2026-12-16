@@ -79,6 +79,11 @@ def document(r, sections):
         docs.extend(["QUICK_START.md", "Formula/qtmshd.rb"])
     if version >= (0, 3, 0):
         docs.append("THIRD-PARTY-NOTICES")
+    guide = f"learning/{tag}.md"
+    guide_url = None
+    if Path(guide).is_file():
+        docs.append(guide)
+        guide_url = f"{WEB}/blob/{tag}/{guide}"
     streaming = version >= (0, 3, 0)
     card = dict(tag=tag, version=tag[1:], title=r["name"] or tag,
                 channel=channel, github_prerelease=r["prerelease"],
@@ -87,6 +92,9 @@ def document(r, sections):
                 asset_count=len(assets), max_file_bytes=1 << (40 if streaming else 26),
                 summary=" ".join(re.split(r"\n(?:-|\n)", changes)[0].lstrip("- ").split())
                 or r["name"] or tag)
+    if guide_url:
+        card["learning_url"] = guide_url
+        card["learning_markdown_url"] = f"https://raw.githubusercontent.com/{REPO}/{tag}/{guide}"
     detail = dict(schema_version=1, product="QuantumShield CLI", **card,
                   release_id=r["id"], release_notes_markdown=r["body"] or "",
                   changelog_markdown=changes, streaming=streaming,

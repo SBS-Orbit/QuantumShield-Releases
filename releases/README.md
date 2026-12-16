@@ -61,3 +61,12 @@ release disappears from the current index and its version file is removed.
 Each refresh commits all changed JSON together. No website deployment is needed.
 Edit the public changelog for release highlights. Update the generator when
 the product introduces new algorithms, limits or package naming conventions.
+
+## Learning guides
+
+Starting with v0.3.0-beta.1, list entries and detail documents expose
+`learning_url` for a version-pinned GitHub guide and `learning_markdown_url`
+for its raw Markdown. Show a **Learn this version** link when present.
+Older releases omit both fields. Sanitize rendered Markdown and resolve
+relative links against the guide URL. Keep each guide under `learning/<tag>.md`
+in the tagged commit and on main.
