@@ -6,8 +6,8 @@ from pathlib import Path
 
 REPO = "SBS-Orbit/QuantumShield-Releases"
 WEB = f"https://github.com/{REPO}"
-RAW = f"https://raw.githubusercontent.com/{REPO}/main/releases/"
-OUT = Path("releases")
+RAW = f"https://raw.githubusercontent.com/{REPO}/main/learning/"
+OUT = Path("learning")
 VERSION = re.compile(r"v(\d+)\.(\d+)\.(\d+)(?:-([A-Za-z0-9-]+)(?:\.[A-Za-z0-9-]+)*)?(?:\+[A-Za-z0-9.-]+)?")
 PLATFORMS = {
     "macOS": ("macOS", "universal"),

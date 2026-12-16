@@ -22,7 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 .github/catalog.py
-          git add -A -- releases
+          git add -A -- learning
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh website release catalog"
             git push origin HEAD:main

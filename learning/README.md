@@ -1,6 +1,6 @@
 # QuantumShield website release catalog
 
-Fetch [index.json](https://raw.githubusercontent.com/SBS-Orbit/QuantumShield-Releases/main/releases/index.json)
+Fetch [index.json](https://raw.githubusercontent.com/SBS-Orbit/QuantumShield-Releases/main/learning/index.json)
 once for the release list. It contains published releases ordered by publication
 date, newest first. Each item includes a summary and an absolute `detail_url`
 for a complete, standalone version document. Use `tag` as the permanent page
@@ -9,7 +9,7 @@ key. Page numbers change as new releases arrive.
 ## Pagination example
 
 ```js
-const base = "https://raw.githubusercontent.com/SBS-Orbit/QuantumShield-Releases/main/releases/";
+const base = "https://raw.githubusercontent.com/SBS-Orbit/QuantumShield-Releases/main/learning/";
 
 async function readJSON(url) {
   const response = await fetch(url);
