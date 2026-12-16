@@ -53,7 +53,7 @@ Keep it separate from the key and its backups.
 
 ## File size limits
 
-Run `qtmshd help` on both computers. Version v0.3.0-alpha.1 supports 1 TiB. Earlier versions support 64 MiB.
+Run `qtmshd help` on both computers. Versions v0.3.0-alpha.1 and v0.3.0-beta.1 support 1 TiB. Older builds support 64 MiB.
 If both builds show 1 TiB, use the same commands for larger files.
 Leave space for the full output file, including encryption overhead.
 

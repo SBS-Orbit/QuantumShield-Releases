@@ -6,9 +6,9 @@ file on your own computer using the recipient’s public key. The recipient uses
 their private key to recover the file. Neither person needs an account, a cloud
 service or a quantum computer.
 
-[Download](#download) · [Install](#install) · [Try it](#encrypt-your-first-file) · [How it works](#how-it-works) · [Security limits](#what-you-still-need-to-protect) · [Contact SBS Orbit](#contact-sbs-orbit)
+[Beta learning guide](learning/v0.3.0-beta.1.md) · [Download](#download) · [Install](#install) · [Try it](#encrypt-your-first-file) · [How it works](#how-it-works) · [Security limits](#what-you-still-need-to-protect) · [Contact SBS Orbit](#contact-sbs-orbit)
 
-> **Public preview · [v0.3.0-alpha.1](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/tag/v0.3.0-alpha.1)**
+> **Public beta · [v0.3.0-beta.1](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/tag/v0.3.0-beta.1)**
 >
 > Use synthetic test data only. The encryption format is experimental and has
 > not been independently audited. The public download includes the CLI for
@@ -77,7 +77,7 @@ Suppose **Maya** wants to send **Sam** a test report.
 | Original file size | What happens |
 |---|---|
 | Up to 64 MiB | QuantumShield uses the original v1 format so older clients can read the file. |
-| Over 64 MiB through 1 TiB | The same commands automatically use v2 streaming. Both parties need v0.3.0-alpha.1 or a compatible build. |
+| Over 64 MiB through 1 TiB | The same commands automatically use v2 streaming. Both parties need v0.3.0-beta.1 or a compatible build. |
 
 Streaming processes a large file in **1 MiB segments** so it can handle a
 backup larger than the computer’s available memory. It checks the segments
@@ -102,17 +102,19 @@ customer records and other confidential data during this preview.
 
 ## Download
 
+[Read the v0.3.0-beta.1 learning guide](https://github.com/SBS-Orbit/QuantumShield-Releases/blob/v0.3.0-beta.1/learning/v0.3.0-beta.1.md) for setup, a two-person exercise, recovery and troubleshooting.
+
 Choose **one** package for your computer. For a guided installation on Mac
 or Windows, double-click the installer without extracting it. For a script
 installation, extract the archive first.
 
 | Computer | Setup wizard | Archive with install script |
 |---|---|---|
-| Mac · Apple silicon | [Universal PKG](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-alpha.1/QuantumShield-macOS.pkg) | [Apple silicon TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-alpha.1/QuantumShield-macOS-AppleSilicon.tar.gz) |
-| Mac · Intel | [Universal PKG](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-alpha.1/QuantumShield-macOS.pkg) | [Intel TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-alpha.1/QuantumShield-macOS-Intel.tar.gz) |
-| Windows · Intel or AMD x64 | [Windows MSI](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-alpha.1/QuantumShield-Windows-x64.msi) | [Windows ZIP](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-alpha.1/QuantumShield-Windows-x64.zip) |
-| Linux · x64 | — | [Linux x64 TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-alpha.1/QuantumShield-Linux-x64.tar.gz) |
-| Linux · ARM64 | — | [Linux ARM64 TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-alpha.1/QuantumShield-Linux-ARM64.tar.gz) |
+| Mac · Apple silicon | [Universal PKG](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.1/QuantumShield-macOS.pkg) | [Apple silicon TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.1/QuantumShield-macOS-AppleSilicon.tar.gz) |
+| Mac · Intel | [Universal PKG](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.1/QuantumShield-macOS.pkg) | [Intel TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.1/QuantumShield-macOS-Intel.tar.gz) |
+| Windows · Intel or AMD x64 | [Windows MSI](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.1/QuantumShield-Windows-x64.msi) | [Windows ZIP](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.1/QuantumShield-Windows-x64.zip) |
+| Linux · x64 | — | [Linux x64 TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.1/QuantumShield-Linux-x64.tar.gz) |
+| Linux · ARM64 | — | [Linux ARM64 TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.1/QuantumShield-Linux-ARM64.tar.gz) |
 
 **Unsure which package to choose?** The universal PKG works on both Mac
 architectures. On Linux, run `uname -m`. Choose x64 for `x86_64` and ARM64
@@ -233,7 +235,7 @@ generated source archives contain public documentation and Homebrew metadata.
 | Problem | What to check |
 |---|---|
 | `qtmshd` is missing | On Mac, open the launcher or try `~/.local/bin/qtmshd help`. On Windows, reopen PowerShell. On Linux, check that `~/.local/bin` is on PATH. |
-| File exceeds the limit | Run `qtmshd help` to see your build’s limit. Update both computers to v0.3.0-alpha.1 for files up to 1 TiB. |
+| File exceeds the limit | Run `qtmshd help` to see your build’s limit. Update both computers to v0.3.0-beta.1 for files up to 1 TiB. |
 | Decryption fails | Confirm the private key matches the recipient and the encrypted file was transferred completely. Keep the original file. |
 
 ## Contact SBS Orbit

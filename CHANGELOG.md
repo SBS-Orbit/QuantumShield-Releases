@@ -1,5 +1,13 @@
 # QuantumShield CLI releases
 
+## v0.3.0-beta.1
+
+- First public beta with a versioned learning guide in every ZIP and TAR.GZ package.
+- Website metadata now links to the matching guide. Learn how to exchange files,
+  protect keys and verify recovery using the included exercises.
+- Existing keys, v1 files and v2 streams remain compatible with v0.3.0-alpha.1.
+  The beta keeps the same cryptographic format and experimental status.
+
 ## v0.3.0-alpha.1
 
 - Encrypt and decrypt files up to 1 TiB. Files above 64 MiB automatically
