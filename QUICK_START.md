@@ -51,9 +51,17 @@ append `--passphrase-file PATH` to keygen and decrypt, pointing to a separate
 protected, single-line file containing a strong 12–1024 byte passphrase.
 Keep it separate from the key and its backups.
 
+## Beta 2 options
+
+Use `-i` for `--input` and `-o` for `--output` on encrypt and decrypt.
+Keygen and decrypt also accept `--passphrase VALUE` for protected keys.
+Inline values must contain 12–1024 bytes without whitespace. Use only one
+passphrase option. Prefer the file option because shell history and process
+listings can expose inline values. See the [full guide](learning/v0.3.0-beta.2.md).
+
 ## File size limits
 
-Run `qtmshd help` on both computers. Versions v0.3.0-alpha.1 and v0.3.0-beta.1 support 1 TiB. Older builds support 64 MiB.
+Run `qtmshd help` on both computers. Versions from v0.3.0-alpha.1 through v0.3.0-beta.2 support 1 TiB. Older builds support 64 MiB.
 If both builds show 1 TiB, use the same commands for larger files.
 Leave space for the full output file, including encryption overhead.
 

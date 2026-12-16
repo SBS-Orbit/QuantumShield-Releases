@@ -1,5 +1,16 @@
 # QuantumShield CLI releases
 
+## v0.3.0-beta.2
+
+- Use `-i` and `-o` for input and output on encrypt and decrypt. Long flags still work.
+- Supply a private-key passphrase with `--passphrase` on keygen and decrypt.
+  Inline values require 12–1024 bytes without whitespace. Prefer `--passphrase-file`
+  because command arguments may appear in shell history and process listings.
+- The encryption formats and keys are unchanged from v0.3.0-beta.1.
+  File operations support 1 TiB and the private SDK message limit remains 64 MiB.
+- The Windows x64 MSI now uses standard Windows Installer dialogs. The ZIP
+  with its PowerShell installer remains available.
+
 ## v0.3.0-beta.1
 
 - First public beta with a versioned learning guide in every ZIP and TAR.GZ package.
