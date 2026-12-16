@@ -55,8 +55,9 @@ retry a newly published link if it is briefly unavailable.
 
 ## Maintenance
 
-The catalog workflow rebuilds on release events and daily. It also supports
-manual refresh through GitHub Actions. Drafts are excluded. A withdrawn
+The local publisher rebuilds this catalog after publication. After editing
+or withdrawing a release, run the local catalog refresh. Manual refresh
+through GitHub Actions remains available as a fallback. Drafts are excluded. A withdrawn
 release disappears from the current index and its version file is removed.
 Each refresh commits all changed JSON together. No website deployment is needed.
 Edit the public changelog for release highlights. Update the generator when
