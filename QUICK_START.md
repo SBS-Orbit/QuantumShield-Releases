@@ -1,7 +1,36 @@
 # Your first encrypted file
 
-If you downloaded the universal Mac .pkg, open it directly and follow the
-wizard. Open Finder → Go → Home → Applications → QuantumShield.command,
+### Recommended for Mac users
+
+For this beta, SBS Orbit recommends [Homebrew](https://brew.sh/) on both
+Apple silicon and Intel Macs. If you already have Homebrew, open Terminal
+and run these commands. You can skip the PKG download and archive extraction.
+
+```sh
+brew tap sbs-orbit/quantumshield-releases https://github.com/SBS-Orbit/QuantumShield-Releases.git
+brew install sbs-orbit/quantumshield-releases/qtmshd
+qtmshd version
+```
+
+Homebrew selects the archive for your Mac and checks its SHA-256 digest.
+To update an existing Homebrew installation, run `brew update` followed by
+`brew upgrade qtmshd`. If a different copy runs, check `type -a qtmshd`.
+
+> **If Apple cannot verify QuantumShield-macOS.pkg**
+>
+> This beta lacks Apple Developer ID signing and notarization. macOS may
+> block the installer. Cancel it and use the Homebrew instructions above
+> if permitted by your administrator. Keep Gatekeeper enabled. Homebrew
+> and SBS Orbit’s detached signatures do not provide Apple notarization.
+> [Apple’s security guidance](https://support.apple.com/en-us/102445)
+
+After installing through Homebrew, skip to [the test](#try-it-with-test-data).
+
+### Manual packages
+
+Verify the downloaded package and signature before installing. For the
+optional universal Mac PKG, follow the installer if macOS allows it.
+Open Finder → Go → Home → Applications → QuantumShield.command,
 then skip to the test below.
 
 If you downloaded the Windows MSI, double-click it and select Install. Open a

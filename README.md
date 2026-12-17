@@ -6,7 +6,7 @@ file on your own computer using the recipient’s public key. The recipient uses
 their private key to recover the file. Neither person needs an account, a cloud
 service or a quantum computer.
 
-[All version guides](https://github.com/SBS-Orbit/QuantumShield-Releases/tree/main/learning) · [Beta learning guide](learning/v0.3.0-beta.2.md) · [Download](#download) · [Install](#install) · [Try it](#encrypt-your-first-file) · [How it works](#how-it-works) · [Security limits](#what-you-still-need-to-protect) · [Contact SBS Orbit](#contact-sbs-orbit)
+[Install on Mac](#recommended-for-mac-users) · [All version guides](https://github.com/SBS-Orbit/QuantumShield-Releases/tree/main/learning) · [Beta learning guide](learning/v0.3.0-beta.2.md) · [Download](#download) · [Install](#install) · [Try it](#encrypt-your-first-file) · [How it works](#how-it-works) · [Security limits](#what-you-still-need-to-protect) · [Contact SBS Orbit](#contact-sbs-orbit)
 
 > **Public beta · [v0.3.0-beta.2](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/tag/v0.3.0-beta.2)**
 >
@@ -108,9 +108,36 @@ Key generation and decryption now accept `--passphrase`. Prefer
 
 [Read the v0.3.0-beta.2 learning guide](https://github.com/SBS-Orbit/QuantumShield-Releases/blob/main/learning/v0.3.0-beta.2.md) for setup, a two-person exercise, recovery and troubleshooting.
 
-Choose **one** package for your computer. For a guided installation on Mac
-or Windows, double-click the installer without extracting it. For a script
-installation, extract the archive first.
+### Recommended for Mac users
+
+For this beta, SBS Orbit recommends [Homebrew](https://brew.sh/) on both
+Apple silicon and Intel Macs. If you already have Homebrew, open Terminal
+and run these commands. You can skip the PKG download and archive extraction.
+
+```sh
+brew tap sbs-orbit/quantumshield-releases https://github.com/SBS-Orbit/QuantumShield-Releases.git
+brew install sbs-orbit/quantumshield-releases/qtmshd
+qtmshd version
+```
+
+Homebrew selects the archive for your Mac and checks its SHA-256 digest.
+To update an existing Homebrew installation, run `brew update` followed by
+`brew upgrade qtmshd`. If a different copy runs, check `type -a qtmshd`.
+
+> **If Apple cannot verify QuantumShield-macOS.pkg**
+>
+> This beta lacks Apple Developer ID signing and notarization. macOS may
+> block the installer. Cancel it and use the Homebrew instructions above
+> if permitted by your administrator. Keep Gatekeeper enabled. Homebrew
+> and SBS Orbit’s detached signatures do not provide Apple notarization.
+> [Apple’s security guidance](https://support.apple.com/en-us/102445)
+
+### Other installation options
+
+Choose one method. Mac users can still download the universal PKG or a
+TAR.GZ for their processor. Windows users can choose MSI or ZIP. Linux
+users can use the Homebrew commands above or a matching TAR.GZ.
+Verify manual downloads before opening or extracting them.
 
 | Computer | Setup wizard | Archive with install script |
 |---|---|---|
@@ -132,7 +159,7 @@ Your operating system may block installation. For help, email [admin@sbsorbit.co
 
 [Verify the download](#verify-the-download) before installation.
 
-### macOS setup wizard
+### Optional macOS PKG installer
 
 1. Double-click **QuantumShield-macOS.pkg**. Click **Continue**, review the
    terms and choose **Install**. Click **Close** when complete.
@@ -142,8 +169,7 @@ Your operating system may block installation. For help, email [admin@sbsorbit.co
 
 This installs only for your account. In any other Terminal window you can
 run `~/.local/bin/qtmshd version`. The installer leaves shell profiles alone.
-If macOS blocks this preview, use the Homebrew option below or contact your
-administrator. The detached signature is separate from Apple notarization.
+If macOS blocks the installer, see [Homebrew for Mac](#recommended-for-mac-users).
 
 ### Windows MSI
 
@@ -183,20 +209,6 @@ qtmshd version
 This installs to `%LOCALAPPDATA%\QuantumShield` and updates your user PATH.
 If local policy blocks scripts, use the verified portable executable with
 `.\qtmshd.exe help` or contact your administrator.
-
-### Homebrew on macOS or Linux
-
-Skip manual installation. The tap uses the same public distribution repository.
-Homebrew selects the archive and verifies its SHA-256 digest.
-
-```sh
-brew tap sbs-orbit/quantumshield-releases https://github.com/SBS-Orbit/QuantumShield-Releases.git
-brew install sbs-orbit/quantumshield-releases/qtmshd
-qtmshd version
-```
-
-To update, run `brew update` followed by `brew upgrade qtmshd`. Manual users
-can rerun the installer from a newer package. Back up your keys separately.
 
 ## Encrypt your first file
 
@@ -239,7 +251,7 @@ generated source archives contain public documentation and Homebrew metadata.
 
 | Problem | What to check |
 |---|---|
-| `qtmshd` is missing | On Mac, open the launcher or try `~/.local/bin/qtmshd help`. On Windows, reopen PowerShell. On Linux, check that `~/.local/bin` is on PATH. |
+| `qtmshd` is missing | For Homebrew check `brew list --versions qtmshd`. For a manual Mac install try `~/.local/bin/qtmshd help`. On Windows, reopen PowerShell. On Linux, check that `~/.local/bin` is on PATH. |
 | File exceeds the limit | Run `qtmshd help` to see your build’s limit. Update both computers to v0.3.0-beta.2 for files up to 1 TiB. |
 | Decryption fails | Confirm the private key matches the recipient and the encrypted file was transferred completely. Keep the original file. |
 
