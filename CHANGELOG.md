@@ -1,5 +1,14 @@
 # QuantumShield CLI releases
 
+## v0.3.0-beta.3
+
+- Fixed a key generation error that could leave a private key at the public filename when both paths referred to the same file. Use distinct new paths.
+- The CLI rejects repeated options, including mixed aliases such as `-o` and `--output`. A missing passphrase can no longer silently consume the next option. Use `--option=value` for a value starting with a dash.
+- Named pipes are rejected for file, key and passphrase inputs. Unix archives omit the build account’s ownership details.
+- Reduced copying and overlapped file reads and writes for streaming encryption and decryption. Existing beta.2 keys and file formats remain compatible. File and message limits remain 1 TiB and 64 MiB respectively.
+
+**Upgrading from an earlier beta**  If key generation failed, do not share any file from that attempt. If you shared a private key or suspect a file was mislabeled, replace that pair, tell your contacts to verify the new public key and review any affected data. Keep the old private key isolated if needed for recovery. Updating the CLI cannot revoke exposed keys.
+
 ## v0.3.0-beta.2
 
 - Use `-i` and `-o` for input and output on encrypt and decrypt. Long flags still work.

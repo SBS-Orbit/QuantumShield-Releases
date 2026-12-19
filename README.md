@@ -6,9 +6,9 @@ file on your own computer using the recipient’s public key. The recipient uses
 their private key to recover the file. Neither person needs an account, a cloud
 service or a quantum computer.
 
-[Install on Mac](#recommended-for-mac-users) · [All version guides](https://github.com/SBS-Orbit/QuantumShield-Releases/tree/main/learning) · [Beta learning guide](learning/v0.3.0-beta.2.md) · [Download](#download) · [Install](#install) · [Try it](#encrypt-your-first-file) · [How it works](#how-it-works) · [Security limits](#what-you-still-need-to-protect) · [Contact SBS Orbit](#contact-sbs-orbit)
+[Install on Mac](#recommended-for-mac-users) · [All version guides](https://github.com/SBS-Orbit/QuantumShield-Releases/tree/main/learning) · [Beta learning guide](learning/v0.3.0-beta.3.md) · [Download](#download) · [Install](#install) · [Try it](#encrypt-your-first-file) · [How it works](#how-it-works) · [Security limits](#what-you-still-need-to-protect) · [Contact SBS Orbit](#contact-sbs-orbit)
 
-> **Public beta · [v0.3.0-beta.2](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/tag/v0.3.0-beta.2)**
+> **Public beta · [v0.3.0-beta.3](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/tag/v0.3.0-beta.3)**
 >
 > Use synthetic test data only. The encryption format is experimental and has
 > not been independently audited. The public download includes the CLI for
@@ -77,7 +77,7 @@ Suppose **Maya** wants to send **Sam** a test report.
 | Original file size | What happens |
 |---|---|
 | Up to 64 MiB | QuantumShield uses the original v1 format so older clients can read the file. |
-| Over 64 MiB through 1 TiB | The same commands automatically use v2 streaming. Both parties need v0.3.0-beta.2 or a compatible build. |
+| Over 64 MiB through 1 TiB | The same commands automatically use v2 streaming. Both parties need v0.3.0-beta.3 or a compatible build. |
 
 Streaming processes a large file in **1 MiB segments** so it can handle a
 backup larger than the computer’s available memory. It checks the segments
@@ -102,11 +102,11 @@ customer records and other confidential data during this preview.
 
 ## Download
 
-**New in beta 2** · Use `-i` and `-o` alongside `--input` and `--output`.
-Key generation and decryption now accept `--passphrase`. Prefer
-`--passphrase-file` to avoid exposing secrets in command history.
+**Beta 3 fixes key generation and command-line validation.** Upgrade before creating new keys. Existing valid beta.2 keys and encrypted files still work. Run `qtmshd version` and confirm `0.3.0-beta.3`.
 
-[Read the v0.3.0-beta.2 learning guide](https://github.com/SBS-Orbit/QuantumShield-Releases/blob/main/learning/v0.3.0-beta.2.md) for setup, a two-person exercise, recovery and troubleshooting.
+If key generation failed in an earlier version, do not share any resulting file. A private key could have been saved at the public filename if both paths resolved to one file. If you shared that file, replace the key pair and review any data encrypted for it. See the [release notes](https://github.com/SBS-Orbit/QuantumShield-Releases/blob/v0.3.0-beta.3/CHANGELOG.md) for details.
+
+[Read the v0.3.0-beta.3 learning guide](https://github.com/SBS-Orbit/QuantumShield-Releases/blob/main/learning/v0.3.0-beta.3.md) for setup, a two-person exercise, recovery and troubleshooting.
 
 ### Recommended for Mac users
 
@@ -141,11 +141,11 @@ Verify manual downloads before opening or extracting them.
 
 | Computer | Setup wizard | Archive with install script |
 |---|---|---|
-| Mac · Apple silicon | [Universal PKG](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.2/QuantumShield-macOS.pkg) | [Apple silicon TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.2/QuantumShield-macOS-AppleSilicon.tar.gz) |
-| Mac · Intel | [Universal PKG](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.2/QuantumShield-macOS.pkg) | [Intel TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.2/QuantumShield-macOS-Intel.tar.gz) |
-| Windows · Intel or AMD x64 | [Windows MSI](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.2/QuantumShield-Windows-x64.msi) | [Windows ZIP](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.2/QuantumShield-Windows-x64.zip) |
-| Linux · x64 | — | [Linux x64 TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.2/QuantumShield-Linux-x64.tar.gz) |
-| Linux · ARM64 | — | [Linux ARM64 TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.2/QuantumShield-Linux-ARM64.tar.gz) |
+| Mac · Apple silicon | [Universal PKG](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-macOS.pkg) | [Apple silicon TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-macOS-AppleSilicon.tar.gz) |
+| Mac · Intel | [Universal PKG](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-macOS.pkg) | [Intel TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-macOS-Intel.tar.gz) |
+| Windows · Intel or AMD x64 | [Windows MSI](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-Windows-x64.msi) | [Windows ZIP](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-Windows-x64.zip) |
+| Linux · x64 | — | [Linux x64 TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-Linux-x64.tar.gz) |
+| Linux · ARM64 | — | [Linux ARM64 TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-Linux-ARM64.tar.gz) |
 
 **Unsure which package to choose?** The universal PKG works on both Mac
 architectures. On Linux, run `uname -m`. Choose x64 for `x86_64` and ARM64
@@ -225,6 +225,10 @@ qtmshd decrypt -i message.qenc -o recovered.txt --private-key private.key --no-o
 Open `recovered.txt` and compare it with `message.txt`. Successful file
 commands are silent. Keep `--no-overwrite` to protect existing outputs.
 
+**If key generation fails, do not share any file from that attempt.**
+Use distinct new paths for the two keys. Confirm that recovery works before
+sharing the public key.
+
 **Keep `private.key` secret.** This example saves it without a passphrase.
 See the [quick start](QUICK_START.md) for passphrase protection. When sending
 a file to someone else, verify their public key through a trusted channel
@@ -252,8 +256,77 @@ generated source archives contain public documentation and Homebrew metadata.
 | Problem | What to check |
 |---|---|
 | `qtmshd` is missing | For Homebrew check `brew list --versions qtmshd`. For a manual Mac install try `~/.local/bin/qtmshd help`. On Windows, reopen PowerShell. On Linux, check that `~/.local/bin` is on PATH. |
-| File exceeds the limit | Run `qtmshd help` to see your build’s limit. Update both computers to v0.3.0-beta.2 for files up to 1 TiB. |
+| File exceeds the limit | Run `qtmshd help` to see your build’s limit. Update both computers to v0.3.0-beta.3 for files up to 1 TiB. |
 | Decryption fails | Confirm the private key matches the recipient and the encrypted file was transferred completely. Keep the original file. |
+
+## Performance on Apple M5
+
+Go 1.27.5 on macOS ARM64. The baseline was the pre-optimization code with the benchmark harness added before changing the implementation. The local optimized build caches recipient identifiers, encodes JSON once, avoids intermediate ciphertext copies and overlaps file reads and writes with two 1 MiB buffers for streaming files.
+
+### How we calculated the results
+
+Each table compares the previous implementation with a development build of the optimizations included in beta.3. Testing preceded the final CLI safety changes. These measurements describe one Mac and workload. Use them as a starting point for tests on your own hardware.
+
+- **Sizes** use powers of two. A KiB is 1,024 bytes, a MiB is 1,024 KiB and a GiB is 1,024 MiB. SDK sizes refer to the JSON request body including quotes, before framing and Base64.
+- **File time** measures elapsed seconds from launching the CLI until it exits successfully, multiplied by 1,000 for milliseconds. We timed encryption and decryption separately. Input generation and byte comparison were outside both timers.
+- **Library and SDK time** uses Go benchmarks with a 400 ms target per run. Go divides timed nanoseconds by completed operations. Divide ns/op by 1,000 for µs or 1,000,000 for ms. A library operation is one encryption or decryption of an in-memory buffer. An SDK operation is a full request and reply.
+- **Median** means the middle of three sorted measurements for each build, size and metric. Each Go measurement is a run average. These are neither tail latencies nor guarantees for individual requests.
+- **Time or bytes saved** = 100 × (original − optimized) / original. Negative values indicate a regression. We used unrounded values before displaying percentages to one decimal place. For example, the 20 MiB exchange fell from 52,504,490 to 39,541,733 ns/op, saving 24.7%.
+- **Allocated bytes per operation (B/op)** = total bytes allocated during the timed loop divided by completed operations. This measures allocation volume. Peak RAM usage was not measured.
+- **Throughput** counts only validated exchanges completed by the 60-second deadline. The optimized average was 508,245 / 60 = 8,470.75 exchanges per second. Throughput growth was 100 × (508,245 − 495,319) / 495,319 = 2.6%. We ran this minute test only for 1 KiB requests.
+
+### One minute of SDK traffic
+
+| Build | Completed in 60 seconds | Mean per second |
+|---|---:|---:|
+| Original | 495,319 | 8,255.3 |
+| Optimized | 508,245 | 8,470.8 |
+
+One sequential worker completed **12,926 more exchanges (+2.6%)**. One timed run per build gives limited evidence for a small gain. The worker rotated through 256 independent peer pairs initialized before timing. Each exchange sealed and opened a 1 KiB JSON string and a 10-byte JSON reply, including Base64, replay checks, ID matching and payload checks. No HTTP, network, storage or payment processing was timed.
+
+A separate fresh pair accepted **4,096** exchanges in both builds (500 ms before and 480 ms after), then rejected the next request. Each SDK endpoint tracks up to 4,096 received messages within the five-minute acceptance window. Plan capacity per endpoint. The aggregate figure does not apply to one terminal.
+
+### SDK request and reply
+
+Median of three Go benchmark runs per size. Positive savings mean lower cost. Allocations are cumulative bytes per exchange, excluding setup. These tests use a repeated ASCII character in a JSON string. Structured JSON and escaped content may perform differently.
+
+| Request | Before ms | After ms | Time saved | Before B/op | After B/op | Bytes saved |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 KiB | 0.120 | 0.116 | +3.4% | 47,163 | 43,451 | +7.9% |
+| 10 KiB | 0.143 | 0.139 | +3.2% | 142,180 | 109,317 | +23.1% |
+| 100 KiB | 0.377 | 0.326 | +13.4% | 1,075,334 | 751,764 | +30.1% |
+| 1 MiB | 2.833 | 2.219 | +21.7% | 12,376,163 | 8,032,878 | +35.1% |
+| 5 MiB | 12.349 | 10.282 | +16.7% | 61,028,823 | 38,572,091 | +36.8% |
+| 10 MiB | 24.397 | 20.328 | +16.7% | 124,774,924 | 78,470,407 | +37.1% |
+| 20 MiB | 52.504 | 39.542 | +24.7% | 249,356,462 | 160,864,329 | +35.5% |
+
+### In-memory library calls
+
+| Payload | Encrypt before µs | After µs | Time saved | Decrypt before µs | After µs | Time saved |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 KiB | 24.810 | 22.816 | +8.0% | 34.088 | 32.666 | +4.2% |
+| 10 KiB | 25.566 | 24.071 | +5.8% | 34.746 | 33.818 | +2.7% |
+| 100 KiB | 43.917 | 38.174 | +13.1% | 47.762 | 46.501 | +2.6% |
+| 1 MiB | 229.844 | 172.823 | +24.8% | 217.680 | 198.479 | +8.8% |
+| 10 MiB | 1,666.941 | 1,336.004 | +19.9% | 1,330.838 | 1,306.657 | +1.8% |
+| 20 MiB | 3,351.387 | 2,631.114 | +21.5% | 2,560.951 | 2,557.116 | +0.1% |
+
+### CLI files
+
+Median of three trials per build in milliseconds. The order was original first, optimized first, then original first. Each CLI invocation includes process startup, key loading without a passphrase, local file I/O and output publication. The harness reused random inputs, checked every recovered byte outside the timer and left OS caching enabled. Storage load, caching and process startup can dominate individual results.
+
+| File | Encrypt before ms | After ms | Time saved | Decrypt before ms | After ms | Time saved |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 MiB | 4.095 | 4.119 | -0.6% | 3.863 | 3.915 | -1.3% |
+| 10 MiB | 11.964 | 10.284 | +14.0% | 10.729 | 8.781 | +18.2% |
+| 64 MiB | 61.543 | 36.875 | +40.1% | 38.406 | 25.984 | +32.3% |
+| 100 MiB | 36.521 | 32.944 | +9.8% | 50.718 | 34.786 | +31.4% |
+| 512 MiB | 145.459 | 119.139 | +18.1% | 199.616 | 116.109 | +41.8% |
+| 1 GiB | 405.115 | 321.635 | +20.6% | 546.814 | 330.093 | +39.6% |
+| 5 GiB | 2,975.047 | 3,089.336 | -3.8% | 2,821.161 | 2,805.279 | +0.6% |
+| 10 GiB | 5,943.388 | 5,234.730 | +11.9% | 5,740.716 | 5,363.099 | +6.6% |
+
+All 48 paired round trips matched byte for byte. The 1 MiB cases were slightly slower in both directions and 5 GiB encryption took 3.8% longer. Allocated bytes per SDK exchange fell at every tested size. Three file samples per build are insufficient to establish a reliable speedup for every storage device. Both builds also decrypted each other’s 1 MiB and 100 MiB files successfully.
 
 ## Contact SBS Orbit
 

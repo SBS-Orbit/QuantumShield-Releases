@@ -75,22 +75,28 @@ You should see **Hello QuantumShield**. File commands are normally silent.
 Run `qtmshd help` for all commands. Encryption and decryption replace regular
 outputs by default. Keep `--no-overwrite` to prevent replacement.
 
+Choose distinct new filenames. If key generation fails, do not share any file
+from that attempt. Test recovery before sharing a public key. If you shared a
+private key, replace the key pair and review any files encrypted for it.
+
 The sample private key is unencrypted. Never share it. To protect a new key,
 append `--passphrase-file PATH` to keygen and decrypt, pointing to a separate
 protected, single-line file containing a strong 12–1024 byte passphrase.
 Keep it separate from the key and its backups.
 
-## Beta 2 options
+## Beta 3 options
+
+Check that `qtmshd version` prints `0.3.0-beta.3`. Supply each option once. Use `--input=-report.txt` for a filename starting with a dash. Choose regular files instead of named pipes.
 
 Use `-i` for `--input` and `-o` for `--output` on encrypt and decrypt.
 Keygen and decrypt also accept `--passphrase VALUE` for protected keys.
 Inline values must contain 12–1024 bytes without whitespace. Use only one
 passphrase option. Prefer the file option because shell history and process
-listings can expose inline values. See the [full guide](learning/v0.3.0-beta.2.md).
+listings can expose inline values. See the [full guide](learning/v0.3.0-beta.3.md).
 
 ## File size limits
 
-Run `qtmshd help` on both computers. Versions from v0.3.0-alpha.1 through v0.3.0-beta.2 support 1 TiB. Older builds support 64 MiB.
+Run `qtmshd help` on both computers. Versions from v0.3.0-alpha.1 through v0.3.0-beta.3 support 1 TiB. Older builds support 64 MiB.
 If both builds show 1 TiB, use the same commands for larger files.
 Leave space for the full output file, including encryption overhead.
 
