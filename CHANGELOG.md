@@ -1,5 +1,9 @@
 # QuantumShield CLI releases
 
+## v0.3.0-beta.4
+
+- Rebuilt the CLI from the reorganized Quantum repository. CLI commands and encrypted file formats are unchanged.
+
 ## v0.3.0-beta.3
 
 - Fixed a key generation error that could leave a private key at the public filename when both paths referred to the same file. Use distinct new paths.

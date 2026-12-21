@@ -1,28 +1,28 @@
 class Qtmshd < Formula
   desc "Encrypt files offline with ML-KEM and AES-GCM"
   homepage "https://sbsorbit.com"
-  version "0.3.0-beta.3"
+  version "0.3.0-beta.4"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-macOS-AppleSilicon.tar.gz"
-      sha256 "2b81707e3849bdfc09b80872d598aef0c56766e69492b6900012099a78865f50"
+      url "https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.4/QuantumShield-macOS-AppleSilicon.tar.gz"
+      sha256 "b4b7fb19a73730c993a77850b29a53093b2922e3396db7afda0b3f708415bc50"
     end
     on_intel do
-      url "https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-macOS-Intel.tar.gz"
-      sha256 "f19d849bcf6e6c8961a7bdf72e35d4d7a3c59e872aca3a84cfdb9e575c3d1af2"
+      url "https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.4/QuantumShield-macOS-Intel.tar.gz"
+      sha256 "f7b78749ef56d83a6ec886aaf96996f3444af53dea2c2a284e4f09c862d3dbb6"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-Linux-ARM64.tar.gz"
-      sha256 "0f84f31a9031e68f401080e6d0b1963bb4bdeb7097f7b750d5ef48324ad9cd6e"
+      url "https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.4/QuantumShield-Linux-ARM64.tar.gz"
+      sha256 "e4ad38a54c5926a7ee4e25e383a94b6dd6a4cd830146cbeb9abe0e69445728ab"
     end
     on_intel do
-      url "https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-Linux-x64.tar.gz"
-      sha256 "ac5e80ec455c9309a06ba8975a4bb5ed4944021e994d63aec2727b056f9d8073"
+      url "https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.4/QuantumShield-Linux-x64.tar.gz"
+      sha256 "1792153787e7f2016811d4fa2eb7fbe61033538f03f287ebacdca953007d91e1"
     end
   end
 

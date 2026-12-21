@@ -6,9 +6,9 @@ file on your own computer using the recipient’s public key. The recipient uses
 their private key to recover the file. Neither person needs an account, a cloud
 service or a quantum computer.
 
-[Install on Mac](#recommended-for-mac-users) · [All version guides](https://github.com/SBS-Orbit/QuantumShield-Releases/tree/main/learning) · [Beta learning guide](learning/v0.3.0-beta.3.md) · [Download](#download) · [Install](#install) · [Try it](#encrypt-your-first-file) · [How it works](#how-it-works) · [Security limits](#what-you-still-need-to-protect) · [Contact SBS Orbit](#contact-sbs-orbit)
+[Install on Mac](#recommended-for-mac-users) · [All version guides](https://github.com/SBS-Orbit/QuantumShield-Releases/tree/main/learning) · [Beta learning guide](learning/v0.3.0-beta.4.md) · [Download](#download) · [Install](#install) · [Try it](#encrypt-your-first-file) · [How it works](#how-it-works) · [Security limits](#what-you-still-need-to-protect) · [Contact SBS Orbit](#contact-sbs-orbit)
 
-> **Public beta · [v0.3.0-beta.3](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/tag/v0.3.0-beta.3)**
+> **Public beta · [v0.3.0-beta.4](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/tag/v0.3.0-beta.4)**
 >
 > Use synthetic test data only. The encryption format is experimental and has
 > not been independently audited. The public download includes the CLI for
@@ -77,7 +77,7 @@ Suppose **Maya** wants to send **Sam** a test report.
 | Original file size | What happens |
 |---|---|
 | Up to 64 MiB | QuantumShield uses the original v1 format so older clients can read the file. |
-| Over 64 MiB through 1 TiB | The same commands automatically use v2 streaming. Both parties need v0.3.0-beta.3 or a compatible build. |
+| Over 64 MiB through 1 TiB | The same commands automatically use v2 streaming. Both parties need v0.3.0-beta.4 or a compatible build. |
 
 Streaming processes a large file in **1 MiB segments** so it can handle a
 backup larger than the computer’s available memory. It checks the segments
@@ -102,11 +102,11 @@ customer records and other confidential data during this preview.
 
 ## Download
 
-**Beta 3 fixes key generation and command-line validation.** Upgrade before creating new keys. Existing valid beta.2 keys and encrypted files still work. Run `qtmshd version` and confirm `0.3.0-beta.3`.
+**Beta 4 was built from the reorganized source repository.** Existing valid keys and encrypted files still work. Run `qtmshd version` and confirm `0.3.0-beta.4`.
 
 If key generation failed in an earlier version, do not share any resulting file. A private key could have been saved at the public filename if both paths resolved to one file. If you shared that file, replace the key pair and review any data encrypted for it. See the [release notes](https://github.com/SBS-Orbit/QuantumShield-Releases/blob/v0.3.0-beta.3/CHANGELOG.md) for details.
 
-[Read the v0.3.0-beta.3 learning guide](https://github.com/SBS-Orbit/QuantumShield-Releases/blob/main/learning/v0.3.0-beta.3.md) for setup, a two-person exercise, recovery and troubleshooting.
+[Read the v0.3.0-beta.4 learning guide](https://github.com/SBS-Orbit/QuantumShield-Releases/blob/main/learning/v0.3.0-beta.4.md) for setup, a two-person exercise, recovery and troubleshooting.
 
 ### Recommended for Mac users
 
@@ -141,11 +141,11 @@ Verify manual downloads before opening or extracting them.
 
 | Computer | Setup wizard | Archive with install script |
 |---|---|---|
-| Mac · Apple silicon | [Universal PKG](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-macOS.pkg) | [Apple silicon TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-macOS-AppleSilicon.tar.gz) |
-| Mac · Intel | [Universal PKG](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-macOS.pkg) | [Intel TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-macOS-Intel.tar.gz) |
-| Windows · Intel or AMD x64 | [Windows MSI](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-Windows-x64.msi) | [Windows ZIP](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-Windows-x64.zip) |
-| Linux · x64 | — | [Linux x64 TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-Linux-x64.tar.gz) |
-| Linux · ARM64 | — | [Linux ARM64 TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.3/QuantumShield-Linux-ARM64.tar.gz) |
+| Mac · Apple silicon | [Universal PKG](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.4/QuantumShield-macOS.pkg) | [Apple silicon TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.4/QuantumShield-macOS-AppleSilicon.tar.gz) |
+| Mac · Intel | [Universal PKG](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.4/QuantumShield-macOS.pkg) | [Intel TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.4/QuantumShield-macOS-Intel.tar.gz) |
+| Windows · Intel or AMD x64 | [Windows MSI](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.4/QuantumShield-Windows-x64.msi) | [Windows ZIP](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.4/QuantumShield-Windows-x64.zip) |
+| Linux · x64 | — | [Linux x64 TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.4/QuantumShield-Linux-x64.tar.gz) |
+| Linux · ARM64 | — | [Linux ARM64 TAR.GZ](https://github.com/SBS-Orbit/QuantumShield-Releases/releases/download/v0.3.0-beta.4/QuantumShield-Linux-ARM64.tar.gz) |
 
 **Unsure which package to choose?** The universal PKG works on both Mac
 architectures. On Linux, run `uname -m`. Choose x64 for `x86_64` and ARM64
@@ -256,7 +256,7 @@ generated source archives contain public documentation and Homebrew metadata.
 | Problem | What to check |
 |---|---|
 | `qtmshd` is missing | For Homebrew check `brew list --versions qtmshd`. For a manual Mac install try `~/.local/bin/qtmshd help`. On Windows, reopen PowerShell. On Linux, check that `~/.local/bin` is on PATH. |
-| File exceeds the limit | Run `qtmshd help` to see your build’s limit. Update both computers to v0.3.0-beta.3 for files up to 1 TiB. |
+| File exceeds the limit | Run `qtmshd help` to see your build’s limit. Update both computers to v0.3.0-beta.4 for files up to 1 TiB. |
 | Decryption fails | Confirm the private key matches the recipient and the encrypted file was transferred completely. Keep the original file. |
 
 ## Performance on Apple M5
